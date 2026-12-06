@@ -421,7 +421,7 @@
   /* Dua jalur ke server. Di dalam halaman Apps Script dipakai google.script.run. Di situs lain
      (mis. GitHub Pages) dipakai fetch ke alamat /exec, sehingga tidak bergantung pada bingkai Google
      yang diblokir sebagian peramban (Safari, Firefox, Brave). */
-  var ALAMAT_API = 'https://script.google.com/macros/s/AKfycbx3D1YeNUaAeXEWXnvWLm2XAvB1iJvGnbmBsHFxsAqh3e-dmUxS59Cb8mend-hhhJ4Brg/exec';
+  var ALAMAT_API = 'https://script.google.com/macros/s/AKfycbzj79ttrwNEl69VMasIdMgQqGiCXCgcqYgbgXImDZmvrghCnuzF_yXPHc0L7eWHURQ4bg/exec';
   var BATAS_API_MS = 180000;
   function adaGoogleRun() { try { return Boolean(window.google && window.google.script && window.google.script.run); } catch (e) { return false; } }
   /* berhasil(hasil) atau gagal(sebab); sebab: 'jaringan' (putus atau terlalu lama) atau 'format' (jawaban bukan JSON). */

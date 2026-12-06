@@ -362,7 +362,7 @@
     ['Proker (program kerja)', [
       ['Jalur A, rutin', 'cukup dicatat, tidak meminta dosen tambahan.'],
       ['Jalur B, konsultasi', 'meminta satu sesi micro-mentoring.'],
-      ['Jalur C, akselerasi', 'persiapan PKM, PPK, P2MW, Pilmapres, atau lomba; diperiksa Admin dulu.']
+      ['Jalur C, akselerasi', 'persiapan PKM, PPK, P2MW, Pilmapres, lomba, atau rekomendasi beasiswa; diperiksa Admin dulu.']
     ]],
     ['Surat dan status', [
       ['SK', 'surat keputusan penetapan Pembina.'],
@@ -378,20 +378,20 @@
   }
   function bukaPrivasi() {
     bukaPanel('Privasi data', [
-      el('p', { teks: 'Aplikasi ini dipakai Fakultas Kedokteran Universitas Sriwijaya untuk memetakan pembina dan pendamping, menerbitkan SK/ST, serta merekap prestasi dan kinerja.' }),
+      el('p', { teks: 'Aplikasi ini dipakai Fakultas Kedokteran Universitas Sriwijaya untuk memetakan pembina dan pendamping, menerbitkan SK/ST, serta merekap kinerja pembinaan.' }),
       el('h2', { teks: 'Data yang disimpan' }),
       daftarButir([
         ['Semua pengguna', 'alamat email, peran, serta catatan waktu dan tindakan di aplikasi.'],
         ['Dosen', 'nama, program studi, tugas tambahan, NUPTK/NIDN/NIP, jenis kelamin, waktu pendampingan, minat, keahlian, pilihan peran dan Ormawa, riwayat membina, penugasan, serta nomor surat.'],
-        ['Mahasiswa dan pengurus', 'data proker, tim, dan pengajuan, termasuk nama yang diisikan. Pada laporan prestasi: nama, NIM, hasil, dan tautan bukti.'],
+        ['Mahasiswa dan pengurus', 'data proker, tim, dan pengajuan, termasuk nama yang diisikan.'],
         ['Nomor WhatsApp', 'tidak wajib, dan disimpan hanya dengan persetujuan Anda.']
       ]),
       el('h2', { teks: 'Siapa yang dapat melihat' }),
       daftarButir([
         ['Admin Kemahasiswaan', 'data yang dikelola di aplikasi. Pemilik spreadsheet dan orang yang diberinya akses dapat melihat semua data dan salinan cadangannya.'],
-        ['Pimpinan', 'nama dan penetapan dosen, serta rekap prestasi (nama, NIM, tautan bukti); email dan WhatsApp dosen tidak ditampilkan.'],
+        ['Pimpinan', 'nama dan penetapan dosen; email dan WhatsApp dosen tidak ditampilkan.'],
         ['Mahasiswa dan pengurus', 'nama, program studi, dan keahlian dosen yang cocok. Email dosen terbuka setelah ia menerima permintaan. Pengurus juga melihat email Pembina Ormawanya.'],
-        ['Dosen', 'pengajuan yang ditujukan kepadanya, proker Ormawa binaannya, dan prestasi tim dampingannya. Kontak pengusul terbuka setelah permintaan diterima.'],
+        ['Dosen', 'pengajuan yang ditujukan kepadanya dan proker Ormawa binaannya. Kontak pengusul terbuka setelah permintaan diterima.'],
         ['Tanpa masuk', 'hanya informasi umum: Ormawa, jumlah posisi, dan jenis ajang.']
       ]),
       el('h2', { teks: 'Pilihan Anda' }),
@@ -691,7 +691,7 @@
     if (sisi) sisiPembuka = sisi;
     function tombolMulai() {
       return el('button', { type: 'button', 'class': 'tombol mulai', teks: kembali ? 'Kembali' : 'Mulai isi',
-        onclick: kembali || function () { halamanMasuk(); } });
+        onclick: kembali || function () { mulaiFormPublik(); } });
     }
     function tombolMhs(id) {
       return el('button', { type: 'button', 'class': 'tombol masuk-mhs', id: id, teks: kembali ? 'Kembali' : 'Masuk sebagai mahasiswa',
@@ -708,7 +708,9 @@
       el('div', { 'class': 'kepala-sisi' }, [el('strong', { teks: 'Untuk Dosen' }),
         el('span', { 'class': 'redup', teks: 'Dampingi mahasiswa sesuai waktu dan keahlian Anda.' }),
         tombolMulai(),
-        kembali ? null : el('p', { 'class': 'redup', teks: '1 sampai 4 menit, bisa dari ponsel, tanpa kata sandi.' })]),
+        kembali ? null : el('p', { 'class': 'redup', teks: '1 sampai 4 menit, bisa dari ponsel, tanpa kata sandi. Email Anda ditanyakan di akhir.' }),
+        kembali ? null : el('button', { type: 'button', 'class': 'tautan', id: 'masuk-dosen', teks: 'Sudah pernah mengisi? Masuk dengan kode email',
+          onclick: function () { halamanMasuk(); } })]),
       el('h2', { teks: 'Dua jalur penjaringan' }),
       el('span', { 'class': 'akar', id: 'akar-dosen', teks: 'Dosen FK' }),
       el('div', { 'class': 'cabang' }, [
@@ -734,12 +736,12 @@
         el('p', { 'class': 'redup', teks: 'Dosen pendamping wajib memiliki NUPTK dan paling banyak mendampingi 10 tim pengusul. Ketentuan tahun berikutnya mengikuti panduan terbaru.' })
       ]),
       el('h2', { teks: 'Tahapan pengisian' }),
-      el('ol', { 'class': 'tapak' }, ['Kode email', 'Waktu luang', 'Data diri', 'Minat dan keahlian', 'Peran dan kuota'].map(function (t) { return el('li', { teks: t }); })),
+      el('ol', { 'class': 'tapak' }, ['Waktu luang', 'Data diri', 'Minat dan keahlian', 'Peran dan kuota', 'Email dan kode'].map(function (t) { return el('li', { teks: t }); })),
       el('p', { 'class': 'redup', teks: 'Memilih Pembina Ormawa menambah 1 halaman. Bila belum bisa periode ini, cukup waktu luang dan data diri.' }),
       el('h2', { teks: 'Anda tetap memegang kendali' }),
       butir('Mengisi bukan berarti langsung ditugaskan.', 'Pendampingan harus Anda terima dulu. Untuk SK Pembina, ada 7 hari untuk menyatakan keberatan; tanpa keberatan dianggap setuju.'),
       butir('Beban dibatasi.', 'Kuota sesi atau tim Anda tentukan sendiri, dan bisa jeda kapan saja.'),
-      butir('Bukti terkumpul di satu tempat.', 'Nomor SK atau surat tugas, tautan berkasnya, dan prestasi tim dampingan bisa direkap untuk BKD; pengakuan SKS tetap diputuskan asesor BKD.'),
+      butir('Bukti terkumpul di satu tempat.', 'Nomor SK atau surat tugas dan tautan berkasnya bisa direkap untuk BKD; pengakuan SKS tetap diputuskan asesor BKD.'),
       el('div', { 'class': 'baris' }, [tombolMulai()])
     ]);
 
@@ -773,9 +775,6 @@
         el('div', { 'class': 'lorong' }, [el('strong', { teks: 'C. Akselerasi (PKM, PPK, P2MW, dan lain-lain)' }),
           rantai(['Admin memverifikasi proker', 'Minta pendamping', 'Admin meneruskan', 'Dosen menjawab', 'Surat tugas'])]),
         el('div', { 'class': 'lorong' }, [el('span', { 'class': 'redup', teks: 'Pembina Ormawa Anda juga tampil di sini setelah ditetapkan.' })])
-      ]),
-      lajur('Setelah lomba', 'Untuk tim mahasiswa dan pengurus Ormawa.', [
-        el('div', { 'class': 'lorong', id: 'alur-prestasi' }, [rantai(['Laporkan hasil dan tautan bukti', 'Admin memeriksa', 'Masuk rekap prestasi fakultas', 'Tercatat untuk dosen pendamping'])])
       ]),
       el('h2', { teks: 'Perlu diketahui' }),
       butirRinci([el('strong', { teks: 'Ajukan lebih awal. ' }), 'Pendamping teknis paling lambat ', angkaAtur('isi-minimal', 14), ' hari sebelum tenggat, dan dosen boleh menolak.']),
@@ -888,7 +887,7 @@
 
   function keluar() {
     tulis('token', ''); tulis('menunggu', '');
-    awal = null; f = null; dataKal = null; bulanKal = ''; ormKal = ''; hariKal = ''; ruangAktif = ''; ormawaAktif = ''; saringan = 'semua'; terbuka = {}; drafTim = null; tabAdmin = ''; jenisDokumen = 'sk'; tahunRekap = '';
+    awal = null; f = null; dataKal = null; bulanKal = ''; ormKal = ''; hariKal = ''; ruangAktif = ''; ormawaAktif = ''; saringan = 'semua'; terbuka = {}; drafTim = null; tabAdmin = ''; jenisDokumen = 'sk';
     halamanPembuka();
   }
   function barisAkun() {
@@ -929,16 +928,27 @@
       catatan: p.catatan || '', jenisKelamin: p.jenisKelamin || '',
       pengalamanTahun: p.pengalamanTahun === undefined ? '' : p.pengalamanTahun,
       pengalamanLomba: p.pengalamanLomba || '', prefOrmawa: (p.prefOrmawa || []).slice(),
-      akselerasi: masihAda(p.akselerasi, awal.opsi.akselerasi), kuotaTim: p.kuotaTim || 1, kuotaSesi: p.kuotaSesi || 1
+      akselerasi: masihAda(p.akselerasi, awal.opsi.akselerasi), kuotaTim: p.kuotaTim || 1, kuotaSesi: p.kuotaSesi || 1,
+      email: ''
     };
     tahap = 0;
     semuaTagTampil = false;
+    /* Form tanpa masuk: lanjutkan dari draf di perangkat ini bila ada (ponsel sering memuat ulang halaman). */
+    if (awal.publik) {
+      var draf; try { draf = JSON.parse(baca('draf') || 'null'); } catch (e) { draf = null; }
+      if (draf && draf.f && Date.now() - draf.waktu < 86400000) { f = Object.assign(f, draf.f); tahap = Math.max(0, Math.min(draf.tahap || 0, urutan().length - 1)); }
+    }
     gambar();
   }
   function urutan() {
-    if (f.waktu === 'jeda') return ['waktu', 'diri'];
-    var halaman = ['waktu', 'diri', 'ormawa', 'minat', 'peran'];
-    if (f.waktu === '3plus' && f.peran.indexOf('Pembina Struktural') > -1) halaman.push('pembina');
+    var halaman;
+    if (f.waktu === 'jeda') halaman = ['waktu', 'diri'];
+    else {
+      halaman = ['waktu', 'diri', 'ormawa', 'minat', 'peran'];
+      if (f.waktu === '3plus' && f.peran.indexOf('Pembina Struktural') > -1) halaman.push('pembina');
+    }
+    /* Pengunjung yang belum masuk: email ditanyakan terakhir. */
+    if (awal.publik) halaman.push('email');
     return halaman;
   }
   /* Jumlah halaman bisa berubah saat peran dipilih, jadi nomor dan tombol ikut disegarkan. */
@@ -959,7 +969,8 @@
     var nama = urutan()[tahap];
     var label = f.waktu ? (tahap + 1) + ' / ' + urutan().length : '1';
     var terakhir = f.waktu && tahap === urutan().length - 1;
-    var kembali = tahap > 0 ? function () { ke(tahap - 1); } : (awal.profil ? beranda : daftarRuang().length > 1
+    if (awal.publik && f.waktu) tulis('draf', JSON.stringify({ waktu: Date.now(), tahap: tahap, f: f }));
+    var kembali = tahap > 0 ? function () { ke(tahap - 1); } : awal.publik ? function () { halamanPembuka(); } : (awal.profil ? beranda : daftarRuang().length > 1
       ? function () { ruangAktif = daftarRuang().filter(function (x) { return x[0] !== 'saya' && x[0] !== 'kalender'; })[0] ? daftarRuang().filter(function (x) { return x[0] !== 'saya' && x[0] !== 'kalender'; })[0][0] : 'kalender'; bukaRuang(); } : null);
     var h = HALAMAN[nama]();
     h.isi.push(navigasi(kembali, terakhir ? 'Kirim' : 'Lanjut', function () { maju(h.periksa); }));
@@ -987,9 +998,10 @@
           el('button', { type: 'button', 'class': 'tautan', id: 'lihat-ormawa', teks: 'Lihat penjelasan peran, PKM, dan Ormawa',
             onclick: function () { halamanPembuka(gambar, 'dosen'); } }),
           el('h2', { teks: 'Persetujuan data' }),
-          el('p', { 'class': 'redup', teks: 'Data dipakai Fakultas Kedokteran untuk pemetaan pembina dan pendamping, penerbitan SK/ST, serta rekap kinerja (UU 27/2022). Nomor WhatsApp bersifat opsional dan dihapus bila persetujuan dicabut.' }),
+          el('p', { 'class': 'redup', teks: 'Data dipakai Fakultas Kedokteran untuk pemetaan pembina dan pendamping, penerbitan SK/ST, serta rekap kinerja (UU 27/2022). ' +
+            (awal.publik ? 'Nomor WhatsApp dipakai Admin untuk membantu verifikasi, dan dihapus bila persetujuan dicabut.' : 'Nomor WhatsApp bersifat opsional dan dihapus bila persetujuan dicabut.') }),
           centang('Saya menyetujui penggunaan data tersebut.', 'persetujuan'),
-          barisAkun()
+          awal.publik ? null : barisAkun()
         ],
         periksa: function () {
           if (!f.waktu) return 'Pilih waktu per bulan untuk mendampingi.';
@@ -1005,7 +1017,7 @@
       return {
         isi: [
           el('h1', { teks: 'Data diri' }),
-          el('p', { 'class': 'redup', teks: 'Email: ' + awal.email }),
+          awal.publik ? null : el('p', { 'class': 'redup', teks: 'Email: ' + awal.email }),
           isian('Nama lengkap dan gelar', 'nama', { maxlength: '100', autocomplete: 'name' }),
           el('label', { 'class': 'isian', 'for': 'f-prodi', teks: 'Program studi' }), prodi,
           el('h2', { teks: 'Tugas tambahan' }),
@@ -1013,13 +1025,15 @@
           pilihSatu(awal.opsi.tugasTambahan.map(function (s) { return { nilai: s, label: s, ket: KET_TUGAS[s] }; }), 'tugasTambahan'),
           isian('NUPTK / NIDN / NIP (boleh menyusul)', 'nomorInduk', { maxlength: '30' }),
           el('p', { 'class': 'redup', teks: 'Utamakan NUPTK bila Anda ingin menjadi dosen pendamping PKM.' }),
-          isian('Nomor WhatsApp (opsional)', 'whatsapp', { type: 'tel', maxlength: '20', placeholder: '081234567890' }),
+          isian(awal.publik ? 'Nomor WhatsApp' : 'Nomor WhatsApp (opsional)', 'whatsapp', { type: 'tel', maxlength: '20', placeholder: '081234567890' }),
+          awal.publik ? el('p', { 'class': 'redup', teks: 'Wajib, agar Admin dapat membantu bila email Anda belum sempat diverifikasi.' }) : null,
           centang('Admin boleh menghubungi saya lewat nomor WhatsApp ini.', 'persetujuanWa')
         ],
         periksa: function () {
           if (f.nama.trim().length < 3) return 'Nama lengkap wajib diisi.';
           if (!f.prodi) return 'Pilih program studi.';
           var wa = f.whatsapp.replace(/[\s().-]/g, '');
+          if (awal.publik && !wa) return 'Nomor WhatsApp wajib diisi.';
           if (wa && !/^(\+?62|0)8[0-9]{7,12}$/.test(wa)) return 'Nomor WhatsApp tidak dikenali. Contoh: 081234567890.';
           if (wa && !f.persetujuanWa) return 'Centang persetujuan nomor WhatsApp, atau kosongkan nomornya.';
         }
@@ -1140,6 +1154,21 @@
         }
       };
     },
+    email: function () {
+      return {
+        isi: [
+          el('h1', { teks: 'Terakhir: email Anda' }),
+          el('div', { 'class': 'kartu' }, [
+            el('p', { teks: 'Email dipakai untuk masuk dan membuktikan bahwa isian ini milik Anda. Setelah menekan Kirim, isian Anda tersimpan, lalu Anda dapat meminta kode 6 angka ke email ini.' }),
+            el('p', { 'class': 'redup', teks: 'Belum sempat membuka email? Tidak apa-apa. Isian tetap tersimpan, tetapi baru dipakai untuk pencocokan dan penunjukan setelah Anda memasukkan kode. Admin dapat membantu lewat WhatsApp.' })]),
+          isian('Alamat email', 'email', { type: 'email', maxlength: '100', autocomplete: 'email', inputmode: 'email' })
+        ],
+        periksa: function () {
+          f.email = f.email.trim().toLowerCase();
+          if (!/^\S+@\S+\.\S+$/.test(f.email)) return 'Tulis alamat email yang benar.';
+        }
+      };
+    },
     pembina: function () {
       var o = awal.opsi, b = o.batas;
       return {
@@ -1161,7 +1190,66 @@
     }
   };
 
+  /* Form tanpa masuk: isian tersimpan sebagai belum terverifikasi, lalu pengguna diajak membuktikan emailnya. */
+  function mulaiFormPublik() {
+    tampil([el('p', { teks: 'Memuat form…' })]);
+    panggil('getOpsiForm', [], function (h) {
+      if (!h.ok) return tampil([el('div', { 'class': 'pesan', teks: h.pesan || 'Form belum bisa dimuat.' }),
+        el('div', { 'class': 'baris' }, [tombol('Coba lagi', mulaiFormPublik), tombol('Kembali', function () { halamanPembuka(); }, 'garis')])]);
+      awal = { publik: true, email: '', peran: { dosen: true }, opsi: h.opsi, profil: null, ruang: {} };
+      aturKontak(h.opsi.kontakWa);
+      mulaiForm();
+    });
+  }
+  function kirimPublik() {
+    var tombolKirim = document.getElementById('lanjut');
+    tombolKirim.disabled = true; tombolKirim.textContent = 'Menyimpan…';
+    panggil('kirimIsianAwal', [f], function (h) {
+      if (!h.ok) {
+        tombolKirim.disabled = false; tombolKirim.textContent = 'Kirim';
+        pesan(h.pesan);
+        /* Email yang sudah punya isian: tawarkan langsung masuk dengan kode. */
+        if (/sudah punya isian/.test(h.pesan || '')) {
+          document.getElementById('pesan').appendChild(el('div', {}, [tombol('Kirim kode ke ' + f.email, function () { mintaKodeUntuk(f.email); }, 'garis')]));
+        }
+        return;
+      }
+      tulis('draf', '');
+      halamanIsianDiterima(h.email);
+    }, true);
+  }
+  function mintaKodeUntuk(email) {
+    panggil('mintaKode', [email], function (h) {
+      if (!h.ok) return pesan(h.pesan);
+      tulis('menunggu', JSON.stringify({ email: h.email, waktu: Date.now(), pasti: h.pasti }));
+      halamanKode(h.email, null, h.pasti);
+    }, true);
+  }
+  function halamanIsianDiterima(email) {
+    var kirimKode = tombolUtama('Kirim kode ke email sekarang', function () {
+      var lepas = sibukkan('Mengirim…');
+      panggil('mintaKode', [email], function (h) {
+        if (!h.ok) { lepas('Kirim kode ke email sekarang'); return pesan(h.pesan); }
+        tulis('menunggu', JSON.stringify({ email: h.email, waktu: Date.now(), pasti: h.pasti }));
+        halamanKode(h.email, null, h.pasti);
+      }, true);
+    });
+    tampil([
+      el('h1', { teks: 'Isian Anda sudah diterima' }),
+      el('div', { 'class': 'kartu', id: 'isian-diterima' }, [
+        el('p', { teks: 'Satu langkah lagi: buktikan email ' + email + ' dengan kode 6 angka.' }),
+        el('p', { 'class': 'redup', teks: 'Sampai email diverifikasi, isian Anda belum dipakai untuk pencocokan dan penunjukan.' })]),
+      el('div', { 'class': 'baris' }, [kirimKode]),
+      el('button', { type: 'button', 'class': 'tautan', id: 'nanti-saja', teks: 'Nanti saja', onclick: function () {
+        awal = null; f = null;
+        halamanPembuka();
+        pesan('Isian tersimpan. Masuk kapan saja dengan email yang sama untuk menyelesaikannya, atau tunggu Admin menghubungi lewat WhatsApp.', true);
+      } })
+    ]);
+  }
+
   function kirim() {
+    if (awal.publik) return kirimPublik();
     var tombol = document.getElementById('lanjut');
     tombol.disabled = true; tombol.textContent = 'Menyimpan…';
     var pemilik = awal.email;
@@ -1282,9 +1370,9 @@
     }
     if (kunci === 'dasbor' || kunci === 'kalender') return 0;
     if (kunci === 'tim') {
-      return (r.tim || []).filter(perlu).length + ((r.prestasi || {}).daftar || []).filter(function (x) { return x.status === 'Dikembalikan'; }).length;
+      return (r.tim || []).filter(perlu).length;
     }
-    if (kunci === 'admin') return r.admin ? r.admin.usulan.length + r.admin.proker.length + r.admin.dosen.length + (r.admin.prestasi || []).length : 0;
+    if (kunci === 'admin') return r.admin ? r.admin.usulan.length + r.admin.proker.length + r.admin.dosen.length : 0;
     return (r.ormawa || []).reduce(function (n, o) { return n + o.proker.filter(perluTindakan).length; }, 0);
   }
   function bilah() {
@@ -1658,8 +1746,6 @@
         ['Tag keahlian dicari', p.tag.join(', ')], ['Keterampilan mahasiswa', p.hard.concat(p.soft).join(', ')]]),
       urut.length ? el('div', { 'class': 'aksi' }, urut.map(function (a) { return buat[a](); })) : null,
       tempat,
-      ['Draf', 'Diajukan', 'Dikembalikan', 'Batal'].indexOf(p.status) < 0 ? el('button', { type: 'button', 'class': 'tautan lapor-prestasi',
-        teks: 'Laporkan prestasi dari proker ini', onclick: function () { mulaiPrestasi(null, p.id); } }) : null,
       p.kebutuhan.length ? el('h2', { teks: 'Pendamping (' + p.kebutuhan.length + ')' }) : null,
       el('div', {}, p.kebutuhan.map(function (k) { return kartuKebutuhan(k); }))
     ]);
@@ -1845,7 +1931,6 @@
       el('div', { 'class': 'baris' }, [tombol('+ Ajukan pendamping', mulaiTim)]),
       el('div', { id: 'daftar-tim' }, daftar.map(function (k) { return kartuKebutuhan(k); })),
       daftar.length ? null : redup('Belum ada pengajuan.'),
-      bagianPrestasiSaya(),
       el('button', { type: 'button', 'class': 'tautan', teks: 'Lihat penjelasan peran, PKM, dan Ormawa', onclick: function () { halamanPembuka(halamanTim, 'mhs'); } }),
       kakiRuang()
     ]);
@@ -2232,23 +2317,11 @@
     if (info.length) isi.push(redup(info.join(' ')));
     return el('div', { id: 'keputusan' }, isi);
   }
-  /* Angka besar untuk rapat: prestasi tahun ini dibanding tahun lalu. */
-  function ringkasPrestasi(d) {
-    var tahun = hariIni().slice(0, 4), lalu = String(Number(tahun) - 1), semua = d.prestasi || [];
-    var ini = semua.filter(function (p) { return p.tanggal.slice(0, 4) === tahun; });
-    var tingkat = function (t) { return ini.filter(function (p) { return p.tingkat === t; }).length; };
-    return el('div', { id: 'ringkas-prestasi' }, [el('h2', { teks: 'Prestasi mahasiswa tahun ' + tahun }),
-      ubin([['Prestasi', ini.length], ['Nasional', tingkat('Nasional')], ['Internasional', tingkat('Internasional')],
-        ['Tahun ' + lalu, semua.filter(function (p) { return p.tanggal.slice(0, 4) === lalu; }).length]]),
-      semua.length ? el('div', { 'class': 'aksi' }, [tombol('Lihat rincian per program studi', function () {
-        var n = document.getElementById('rekap-prestasi'); if (n) n.scrollIntoView({ block: 'start' });
-      }, 'garis')]) : redup('Belum ada prestasi yang terverifikasi.')]);
-  }
   function bagianDasbor(d, admin) {
     var h = d.hitung;
     var anak = [
       ubin([['Posisi', h.kursi], ['Kosong', h.kosong, 'merah'], ['Usulan', h.usul], ['Masa keberatan', h.tetap, 'kuning'], ['Disetujui', h.setuju], ['SK terbit', h.terbit]]),
-      bagianKeputusan(d), ringkasPrestasi(d),
+      bagianKeputusan(d),
       el('div', { id: 'peringatan' }, [el('h2', { teks: 'Perlu perhatian (' + d.peringatan.length + ')' }),
         d.peringatan.length ? el('div', { 'class': 'kartu sorot' }, [el('ul', { 'class': 'rapat' }, d.peringatan.map(function (p) { return el('li', { teks: p }); }))])
           : redup('Tidak ada peringatan.')])
@@ -2297,7 +2370,6 @@
         redup('Satu dosen dapat dihitung di lebih dari satu pilar.')]),
       admin && d.penuh.length ? lipat('penuh', 'Dosen dengan kuota habis (' + d.penuh.length + ')', [el('ul', { 'class': 'riwayat' }, d.penuh.map(function (n) { return el('li', { teks: n }); }))]) : null
     ]));
-    anak.push(bagianRekapPrestasi(d, admin));
     return anak;
   }
   /* Peta kursi baca saja untuk pimpinan. */
@@ -2826,6 +2898,7 @@
   var dosenSaring = { kata: '', prodi: '', peran: '', status: '' };
   var DOSEN_PER_HALAMAN = 30;
   function statusDosen(x) {
+    if (x.verifikasi === 'email') return ['email', 'Belum verifikasi email', 'kuning'];
     if (x.verifikasi === 'menunggu') return ['tunggu', 'Menunggu verifikasi', 'kuning'];
     if (x.verifikasi === 'ditolak') return ['tolak', 'Ditolak', 'merah'];
     if (x.verifikasi === 'nonaktif') return ['nonaktif', 'Akun nonaktif', 'abu'];
@@ -2849,6 +2922,10 @@
     tambah('Penugasan berjalan', x.aktif.length ? x.aktif.map(teksTugasDosen).join('; ') : 'Tidak ada');
     tambah('Riwayat', x.jumlahRiwayat + ' penugasan');
     tambah('Profil diperbarui', x.diperbarui);
+    var tempatSingkir = el('div');
+    if (kontak && x.verifikasi === 'email') {
+      baris.unshift(el('p', { 'class': 'redup', teks: 'Isian dikirim tanpa masuk. Emailnya belum dibuktikan dengan kode, jadi belum dipakai untuk pencocokan, penunjukan, maupun kuota. Hubungi lewat WhatsApp, atau tunggu dosennya masuk dengan kode.' }));
+    }
     if (kontak) {
       tambah('Email', x.email);
       baris.push(el('div', { 'class': 'aksi' }, [
@@ -2856,7 +2933,15 @@
           var a = el('textarea', { rows: '1', readonly: 'readonly', style: 'position:absolute;left:-9999px', 'aria-label': 'Email' });
           a.value = x.email; document.body.appendChild(a); salinKeKotak(a, 'Email tersalin.'); a.remove();
         }, 'garis'),
-        x.wa ? tautanWa(x.wa, 'Yth. ' + x.nama + ', kami dari Admin Kemahasiswaan FK Unsri melalui aplikasi SINAPS Binapresma. ', 'Hubungi lewat WhatsApp') : el('span', { 'class': 'redup', teks: 'Nomor WhatsApp belum diisi.' })]));
+        x.wa ? tautanWa(x.wa, x.verifikasi === 'email'
+          ? 'Yth. ' + x.nama + ', kami dari Admin Kemahasiswaan FK Unsri. Terima kasih sudah mengisi form SINAPS Binapresma. Mohon selesaikan dengan membuka ' + (alamatDosen || 'aplikasi SINAPS Binapresma') + ', ketik email ' + x.email + ', lalu masukkan kode 6 angka yang dikirim ke email tersebut.'
+          : 'Yth. ' + x.nama + ', kami dari Admin Kemahasiswaan FK Unsri melalui aplikasi SINAPS Binapresma. ', 'Hubungi lewat WhatsApp') : el('span', { 'class': 'redup', teks: 'Nomor WhatsApp belum diisi.' })]));
+      if (x.verifikasi === 'email') {
+        baris.push(el('div', { 'class': 'aksi' }, [tombol('Singkirkan isian', function () {
+          konfirmasi(tempatSingkir, { judul: 'Singkirkan isian ' + x.nama + ' (' + x.email + ')? Datanya tidak dihapus dari sheet, dan email ini tetap bisa mengisi form lagi.',
+            tombol: 'Ya, singkirkan', sukses: 'Isian disingkirkan.', kirim: function () { return ['singkirkanIsian', [x.email]]; } });
+        }, 'garis')]), tempatSingkir);
+      }
     }
     var sub = [x.prodi, x.tugasTambahan && x.tugasTambahan !== 'Tidak ada' ? x.tugasTambahan : ''].filter(String).join(' · ');
     return el('details', { 'class': 'kartu proker' }, [el('summary', {}, [el('strong', { teks: x.nama }), ' ', el('span', { 'class': 'lencana ' + st[2], teks: st[1] }),
@@ -2884,7 +2969,7 @@
     };
     var kata = bidangIsian('Cari nama, program studi, atau keahlian', { type: 'search', maxlength: '60', value: dosenSaring.kata, autocomplete: 'off', id: 'dsn-kata' });
     kata.input.addEventListener('input', function () { dosenSaring.kata = kata.input.value.trim().toLowerCase(); batas = DOSEN_PER_HALAMAN; gambar(); });
-    var statusPilihan = [['siap', 'Siap (belum bertugas)'], ['tugas', 'Sedang bertugas'], ['jeda', 'Jeda']].concat(kontak ? [['tunggu', 'Menunggu verifikasi']] : []);
+    var statusPilihan = [['siap', 'Siap (belum bertugas)'], ['tugas', 'Sedang bertugas'], ['jeda', 'Jeda']].concat(kontak ? [['tunggu', 'Menunggu verifikasi'], ['email', 'Belum verifikasi email']] : []);
     var kepala = el('div', { 'class': 'konfirmasi' }, [kata.node, pilihan('Program studi', 'prodi', unik(function (x) { return [x.prodi]; }).map(function (v) { return [v, v]; })),
       pilihan('Peran yang disanggupi', 'peran', unik(function (x) { return x.peran; }).map(function (v) { return [v, v]; })),
       pilihan('Status', 'status', statusPilihan)]);
@@ -2928,11 +3013,13 @@
     if (!kontak) wadah.appendChild(redup('Tampilan untuk Pimpinan: tanpa email dan WhatsApp. Hanya dosen dengan akun terverifikasi.'));
     gambar();
   }
+  var alamatDosen = '';
   function isiDaftarDosen(wadah) {
     wadah.textContent = '';
     wadah.appendChild(redup('Memuat daftar dosen…'));
     panggilData('daftarDosen', [], function (h) {
       wadah.textContent = '';
+      alamatDosen = h.alamat || '';
       if (!h.ok) return wadah.appendChild(el('div', { 'class': 'pesan', teks: h.pesan }));
       gambarDaftarDosen(wadah, h);
     }, muat);
@@ -2941,7 +3028,7 @@
     var wadah = el('div', { id: 'isi-dosen' });
     isiDaftarDosen(wadah);
     var tempatImporDosen = el('div', { id: 'tempat-impor-dosen' });
-    return [el('h1', { teks: 'Dosen' }), redup('Semua dosen yang sudah mengisi profil. Ketuk nama untuk melihat rincian dan kontak.'),
+    return [el('h1', { teks: 'Dosen' }), redup('Semua dosen yang sudah mengisi profil. Ketuk nama untuk melihat rincian dan kontak. Yang berstatus "Belum verifikasi email" mengisi tanpa masuk dan belum dipakai untuk penunjukan.'),
       kartuUndangan(),
       el('div', { 'class': 'aksi' }, [tombol('Impor daftar dosen dari Excel', function () { panelImporDosen(tempatImporDosen); }, 'garis')]),
       tempatImporDosen, wadah];
@@ -3243,7 +3330,7 @@
     });
     muatAkses();
     return [el('h1', { teks: 'Kelola akses' }),
-      redup('Atur siapa yang boleh masuk dan sebagai apa, tanpa membuka sheet. Mengganti peran: tambah peran baru, lalu nonaktifkan yang lama. Semua perubahan tercatat.'),
+      redup('Atur siapa yang boleh masuk dan sebagai apa, tanpa membuka sheet. Mengganti peran: tambah peran baru, lalu nonaktifkan yang lama. Untuk mencoba alur mahasiswa, tambahkan peran Mahasiswa (atau Pengurus Inti) pada email dosen atau email Anda sendiri, lalu nonaktifkan lagi setelah selesai. Semua perubahan tercatat.'),
       kartuUndangan(), el('div', { 'class': 'baris' }, [baru, impor]), tempatForm, tempatImpor,
       el('div', { 'class': 'konfirmasi' }, [kata.node, el('div', {}, [el('label', { 'class': 'isian', 'for': 'saring-peran', teks: 'Tampilkan' }), pilih]),
         el('div', { 'class': 'aksi' }, [cariTombol])]),
@@ -3326,11 +3413,11 @@
   function halamanAdmin() {
     var a = (awal.ruang && awal.ruang.admin) || { usulan: [], proker: [], dosen: [], pantau: [] };
     var d = dataDasbor();
-    var antre = a.usulan.length + a.proker.length + a.dosen.length + (a.prestasi || []).length;
+    var antre = a.usulan.length + a.proker.length + a.dosen.length;
     if (!tabAdmin) tabAdmin = antre ? 'antrean' : 'dasbor';
     var menungguNomor = d && d.dokumen ? d.dokumen.filter(function (x) { return x.sk && x.terbit; }).length : 0;
     var masalah = d ? [].concat.apply([], d.ormawa.map(function (o) { return o.kursi; })).filter(function (k) { return k.masalah || k.kirim === 'gagal'; }).length : 0;
-    var hitung = { antrean: antre, dokumen: menungguNomor, pembina: masalah };
+    var hitung = { antrean: antre, dokumen: menungguNomor, pembina: masalah, dosen: a.belumEmail || 0 };
     var sub = el('nav', { 'class': 'tab sub', 'aria-label': 'Bagian Admin' }, TAB_ADMIN.map(function (t) {
       return el('button', { type: 'button', 'data-tab': t[0], 'aria-current': String(tabAdmin === t[0]),
         onclick: function () { tabAdmin = t[0]; halamanAdmin(); segarkan(); } }, [t[1], hitung[t[0]] ? el('b', { teks: String(hitung[t[0]]) }) : null]);
@@ -3345,7 +3432,6 @@
         bagian('Permintaan pendamping', a.usulan, kartuUsulan, 'Tidak ada yang menunggu.', 'adm-usulan'),
         bagian('Proker akselerasi (Jalur C)', a.proker, kartuVerifikasiProker, 'Tidak ada yang menunggu.', 'adm-proker'),
         bagian('Akun dosen baru', a.dosen, kartuAkunDosen, 'Tidak ada yang menunggu.', 'adm-dosen'),
-        bagian('Laporan prestasi', a.prestasi || [], function (x) { return kartuPrestasi(x, x.aksi); }, 'Tidak ada yang menunggu.', 'adm-prestasi'),
         bagian('Pantauan permintaan', a.pantau, function (k) { return kartuKebutuhan(k, true); }, 'Belum ada permintaan berjalan.', 'adm-pantau')];
     } else if (tabAdmin === 'pembina') badan = bagianPenetapan(d);
     else if (tabAdmin === 'dokumen') badan = bagianDokumen(d);
@@ -3353,117 +3439,6 @@
     else if (tabAdmin === 'dosen') badan = bagianDaftarDosen();
     else badan = [el('h1', { teks: 'Dasbor Pembina ' + d.periode })].concat(bagianDasbor(d, true), [bagianCadangan(d.cadangan)]);
     tampilLebar('admin-' + tabAdmin + (tabAdmin === 'dokumen' ? jenisDokumen : ''), [bilah(), sub].concat(badan, [kakiRuang()]));
-  }
-
-  /* ---------- Tahap 4: prestasi mahasiswa ---------- */
-  function kartuPrestasi(p, aksi) {
-    var tempat = el('div');
-    var buat = {
-      ubah: function () { return tombol('Perbaiki', function () { mulaiPrestasi(p); }, 'garis'); },
-      batal: function () {
-        return tombol('Batalkan laporan', function () {
-          konfirmasi(tempat, { judul: 'Batalkan laporan "' + p.ajang + '"?', tombol: 'Ya, batalkan laporan', sukses: 'Laporan dibatalkan.',
-            kirim: function () { return ['aksiPrestasi', [p.id, 'batal', {}]]; } });
-        }, 'garis');
-      },
-      kembalikan: function () {
-        return tombol(p.status === 'Terverifikasi' ? 'Batalkan verifikasi' : 'Kembalikan', function () {
-          konfirmasi(tempat, { bidang: [{ kunci: 'catatan', jenis: 'area', label: 'Apa yang perlu diperbaiki pelapor?' }], tombol: 'Kembalikan ke pelapor',
-            sukses: 'Laporan dikembalikan.', kirim: function (n) { return ['aksiPrestasi', [p.id, 'kembalikan', n]]; } });
-        }, 'garis');
-      },
-      verifikasi: function () {
-        return tombol('Verifikasi', function () {
-          konfirmasi(tempat, { judul: 'Sudah membuka bukti dan isinya cocok? ' + (p.pendamping.length ? 'Prestasi ini juga dicatat untuk ' + p.pendamping.join(', ') + '.'
-              : 'Tidak ada dosen pendamping yang tercatat untuk laporan ini.'),
-            tombol: 'Ya, verifikasi', sukses: 'Prestasi diverifikasi.', kirim: function () { return ['aksiPrestasi', [p.id, 'verifikasi', {}]]; } });
-        });
-      }
-    };
-    return el('div', { 'class': 'kartu', 'data-prestasi': p.id }, [
-      el('strong', { teks: p.ajang }), el('div', {}, [lencana(p.status), ' ', el('span', { 'class': 'lencana abu', teks: p.hasil })]),
-      ringkas([['Tingkat', p.tingkat], ['Jenis ajang', p.jenis], ['Tanggal hasil', tgl(p.tanggal)], ['Mahasiswa', p.anggota.join('; ')],
-        ['Program studi', p.prodi], ['Kegiatan di aplikasi', p.kegiatan], ['Dosen pendamping', p.pendamping.join(', ')],
-        ['Dilaporkan oleh', p.pelapor], ['Catatan Admin', p.catatan]]),
-      el('p', {}, [tautanLuar(p.bukti, 'Buka bukti')]),
-      aksi && aksi.length ? el('div', { 'class': 'aksi' }, aksi.map(function (a) { return buat[a](); })) : null,
-      tempat
-    ]);
-  }
-  function bagianPrestasiSaya() {
-    var d = awal.ruang && awal.ruang.prestasi;
-    if (!d) return null;
-    return el('div', { id: 'prestasi-saya' }, [
-      el('h2', { teks: 'Prestasi (' + d.daftar.length + ')' }),
-      redup('Sudah ada hasil lomba atau pendanaan? Laporkan dengan tautan bukti. Admin memeriksa sebelum masuk rekap fakultas.'),
-      el('div', { 'class': 'baris' }, [tombol('+ Laporkan prestasi', function () { mulaiPrestasi(); }, 'garis')])
-    ].concat(d.daftar.map(function (p) { return kartuPrestasi(p, p.aksi); })));
-  }
-  /* p = laporan yang diperbaiki; idProker = kegiatan yang sudah dipilih. */
-  function mulaiPrestasi(p, idProker) {
-    var daftar = ((awal.ruang && awal.ruang.prestasi) || {}).kegiatan || [];
-    var x = p || {};
-    var k = daftar.filter(function (y) { return y.id === (x.idProker || idProker); })[0];
-    f = { id: x.id || '', idProker: x.idProker || (k ? k.id : ''), ajang: x.ajang || '', jenis: x.jenis || '', tingkat: x.tingkat || '',
-      hasil: x.hasil || '', tanggal: x.tanggal || '', prodi: x.prodi || (k && k.prodi) || '', anggota: (x.anggota || []).join('\n'), bukti: x.bukti || '' };
-    formPrestasi(x);
-  }
-  function formPrestasi(lama) {
-    var o = awal.opsi.prestasi;
-    var daftar = (((awal.ruang && awal.ruang.prestasi) || {}).kegiatan || []).slice();
-    if (lama.idProker && !daftar.some(function (y) { return y.id === lama.idProker; })) daftar.push({ id: lama.idProker, nama: lama.kegiatan, asal: '' });
-    var kegiatan = el('select', { id: 'f-idProker' }, [el('option', { value: '', teks: 'Tidak terkait kegiatan di aplikasi' })].concat(daftar.map(function (y) {
-      return el('option', { value: y.id, teks: y.nama + (y.asal ? ' (' + y.asal + ')' : '') });
-    })));
-    kegiatan.value = f.idProker;
-    kegiatan.addEventListener('change', function () { f.idProker = kegiatan.value; });
-    tampil([
-      el('h1', { teks: f.id ? 'Perbaiki laporan' : 'Laporkan prestasi' }),
-      redup('Satu laporan untuk satu hasil lomba atau pendanaan.'),
-      lama.catatan ? el('div', { 'class': 'pesan', teks: 'Catatan Admin: ' + lama.catatan }) : null,
-      el('div', {}, [el('label', { 'class': 'isian', 'for': 'f-idProker', teks: 'Kegiatan terkait' }), kegiatan,
-        redup('Bila dipilih, dosen yang mendampingi kegiatan itu ikut tercatat.')]),
-      isian('Nama lomba atau ajang', 'ajang', { maxlength: '150' }),
-      daftarPilih('Jenis ajang', 'jenis', o.jenis),
-      daftarPilih('Tingkat', 'tingkat', o.tingkat),
-      daftarPilih('Hasil yang diraih', 'hasil', o.hasil),
-      isian('Tanggal pengumuman hasil', 'tanggal', { type: 'date' }),
-      daftarPilih('Program studi', 'prodi', awal.opsi.prodi),
-      isian('Nama dan NIM mahasiswa (satu orang per baris)', 'anggota', { type: 'area', rows: '4', maxlength: '2000', placeholder: 'Ani Lestari 04011282429001' }),
-      isian('Tautan bukti, diawali https://', 'bukti', { type: 'url', maxlength: '300', inputmode: 'url' }),
-      redup('Misalnya sertifikat atau pengumuman resmi di Google Drive. Atur agar Admin dan dosen pendamping dapat membukanya.'),
-      navigasi(bukaRuang, 'Kirim laporan', function () {
-        kirimAksi(document.getElementById('lanjut'), 'simpanPrestasi', [f], 'Laporan terkirim.',
-          function () { ruangAktif = 'tim'; bukaRuang(); }, function () { formPrestasi(lama); });
-      })
-    ], 'Prestasi');
-  }
-
-  var tahunRekap = '';
-  function bagianRekapPrestasi(d, admin) {
-    var semua = d.prestasi || [];
-    var tahun = semua.map(function (p) { return p.tanggal.slice(0, 4); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).sort().reverse();
-    if (tahunRekap !== 'semua' && tahun.indexOf(tahunRekap) < 0) tahunRekap = tahun[0] || 'semua';
-    var tampak = semua.filter(function (p) { return tahunRekap === 'semua' || p.tanggal.slice(0, 4) === tahunRekap; });
-    var hitung = function (daftar, tingkat) { return daftar.filter(function (p) { return p.tingkat === tingkat; }).length; };
-    var judul = el('h2', { teks: 'Prestasi mahasiswa terverifikasi' });
-    if (!semua.length) return el('div', { id: 'rekap-prestasi' }, [judul, redup('Belum ada prestasi yang terverifikasi.')]);
-    return el('div', { id: 'rekap-prestasi' }, [judul,
-      el('div', {}, tahun.concat(['semua']).map(function (t) {
-        return el('button', { type: 'button', 'class': 'chip', 'data-tahun': t, 'aria-pressed': String(t === tahunRekap), teks: t === 'semua' ? 'Semua tahun' : t,
-          onclick: function () { tahunRekap = t; bukaRuang(); } });
-      })),
-      ubin([['Prestasi', tampak.length], ['Nasional', hitung(tampak, 'Nasional')], ['Internasional', hitung(tampak, 'Internasional')],
-        ['Berpendamping', tampak.filter(function (p) { return p.pendamping.length; }).length]]),
-      tabel(['Program studi', 'Jumlah', 'Nasional', 'Internasional'], awal.opsi.prodi.map(function (n) {
-        var milik = tampak.filter(function (p) { return p.prodi === n; });
-        return [n, milik.length, hitung(milik, 'Nasional'), hitung(milik, 'Internasional')];
-      })),
-      el('div', { 'class': 'aksi' }, [tombol('Cetak atau salin rekap', function () { cetakRekapPrestasi(tampak, tahunRekap); }, 'garis')]),
-      lipat('prestasi', 'Daftar prestasi dan bukti (' + tampak.length + ')', [el('div', { 'class': 'kolom' }, tampak.map(function (p) {
-        return kartuPrestasi(p, admin ? ['kembalikan'] : []);
-      }))], 'proker')
-    ]);
   }
 
   /* ---------- Tahap 4: lembar cetak ---------- */
@@ -3556,42 +3531,28 @@
         ]);
       })) : redup('Belum ada surat bernomor.')]);
   }
-  function cetakRekapPrestasi(daftar, tahun) {
-    var lembar = el('div', { 'class': 'kertas', id: 'kertas' }, [
-      el('p', { 'class': 'judul-surat', teks: 'REKAP PRESTASI MAHASISWA FAKULTAS KEDOKTERAN UNIVERSITAS SRIWIJAYA' + (tahun === 'semua' ? '' : ' TAHUN ' + tahun) }),
-      el('p', { teks: 'Disusun ' + tgl(hariIni()) + '. Berisi ' + daftar.length + ' laporan yang sudah diverifikasi Admin.' }),
-      tabelCetak(['No', 'Tanggal', 'Ajang', 'Tingkat', 'Hasil', 'Mahasiswa', 'Program studi', 'Pendamping', 'Bukti'], daftar.map(function (p, i) {
-        return [i + 1, tgl(p.tanggal), p.ajang, p.tingkat, p.hasil, p.anggota.join('; '), p.prodi, p.pendamping.join(', '), tautanLuar(p.bukti, p.bukti)];
-      }), [8])
-    ]);
-    halamanCetak(bukaRuang, lembar, 'Untuk tabel selebar ini, pilih posisi kertas mendatar (landscape) saat mencetak.');
-  }
-
   /* ---------- Tahap 4: rekap bukti dosen ---------- */
   function dataBukti() { return awal.ruang && awal.ruang.bukti; }
   function kartuBukti() {
     var b = dataBukti();
-    if (!b || !(b.baris.length || b.prestasi.length)) return null;
+    if (!b || !b.baris.length) return null;
     return el('div', { 'class': 'kartu', id: 'kartu-bukti' }, [el('strong', { teks: 'SK, ST, dan bukti' }),
-      redup(b.baris.length + ' penugasan, ' + b.prestasi.length + ' prestasi tim dampingan.'),
+      redup(b.baris.length + ' penugasan.'),
       el('div', { 'class': 'aksi' }, [tombol('Buka rekap bukti', halamanBukti, 'garis')])]);
   }
   function masaBerlaku(x) { return x.sk && x.mulai ? tgl(x.mulai) + ' sampai ' + tgl(x.sampai) : ''; }
   function halamanBukti() {
-    var b = dataBukti() || { baris: [], prestasi: [] };
+    var b = dataBukti() || { baris: [] };
     tampil([
       bilah(),
       el('h1', { teks: 'SK, ST, dan bukti' }),
       redup('Penugasan Anda yang tercatat di aplikasi, sebagai bahan bukti BKD. Penilaiannya tetap oleh asesor.'),
-      el('div', { 'class': 'aksi' }, [tombol('Kembali', beranda, 'garis'), b.baris.length || b.prestasi.length ? tombol('Cetak atau salin', cetakBukti) : null]),
+      el('div', { 'class': 'aksi' }, [tombol('Kembali', beranda, 'garis'), b.baris.length ? tombol('Cetak atau salin', cetakBukti) : null]),
       el('div', { id: 'daftar-bukti' }, b.baris.map(function (x) {
         return el('div', { 'class': 'kartu', 'data-bukti': x.id }, [el('strong', { teks: x.tugas }), el('div', {}, [lencana(x.status)]),
           ringkas([['Masa', x.masa], ['Nomor ' + (x.sk ? 'SK' : 'ST'), x.nomor || 'Belum bernomor'], ['Tanggal surat', tgl(x.tglDokumen)], ['Berlaku', masaBerlaku(x)]]),
           x.tautan ? el('p', {}, [tautanLuar(x.tautan, 'Buka berkas')]) : x.nomor ? redup('Berkas bertanda tangan belum ditautkan Admin.') : null]);
       })),
-      el('h2', { teks: 'Prestasi tim yang Anda dampingi (' + b.prestasi.length + ')' }),
-      b.prestasi.length ? el('div', { id: 'prestasi-dampingan' }, b.prestasi.map(function (p) { return kartuPrestasi(p, []); }))
-        : redup('Muncul setelah mahasiswa melapor dan Admin memverifikasi.'),
       kakiRuang()
     ]);
   }
@@ -3603,10 +3564,6 @@
       tabelCetak(['No', 'Tugas', 'Masa', 'Status', 'Nomor dan tanggal surat', 'Berkas'], b.baris.map(function (x, i) {
         return [i + 1, x.tugas, masaBerlaku(x) || x.masa, x.status, x.nomor ? x.nomor + ' (' + tgl(x.tglDokumen) + ')' : '', x.tautan ? tautanLuar(x.tautan, x.tautan) : ''];
       }), [5]),
-      b.prestasi.length ? el('p', {}, [el('strong', { teks: 'Prestasi tim dampingan' })]) : null,
-      b.prestasi.length ? tabelCetak(['No', 'Tanggal', 'Ajang', 'Tingkat dan hasil', 'Mahasiswa', 'Bukti'], b.prestasi.map(function (p, i) {
-        return [i + 1, tgl(p.tanggal), p.ajang, p.tingkat + ', ' + p.hasil, p.anggota.join('; '), tautanLuar(p.bukti, p.bukti)];
-      }), [5]) : null,
       el('p', { 'class': 'redup', teks: 'Daftar bantu dari SINAPS Binapresma. Bukti resmi adalah SK atau surat tugas yang ditandatangani.' })
     ]);
     halamanCetak(halamanBukti, lembar, 'Pilih "Simpan sebagai PDF" di jendela cetak bila ingin berkas PDF.');

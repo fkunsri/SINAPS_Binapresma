@@ -53,6 +53,8 @@
   .tombol { font:inherit; font-weight:600; border-radius:10px; padding:12px 18px; border:1.5px solid var(--utama); background:var(--utama);
     color:#fff; cursor:pointer; }
   .tombol.garis { background:#fff; color:var(--utama); }
+  /* Tombol "Masuk" berwarna biru, tombol "Mulai isi" tetap hijau, agar dua pintu ini mudah dibedakan. */
+  .tombol.masuk-akun { background:#1f5a9e; border-color:#1f5a9e; color:#fff; }
   .tombol:disabled { opacity:.5; cursor:wait; }
   .baris { display:flex; gap:10px; justify-content:space-between; margin-top:20px; flex-wrap:wrap; }
   .baris .tombol { flex:1; }
@@ -151,7 +153,7 @@
     .belah[data-sisi="dosen"] > [data-kolom="mhs"], .belah[data-sisi="mhs"] > [data-kolom="dosen"] { display:none; }
     /* Di ponsel judul kolom sudah disebut tombol pilihan; tombol utama dinaikkan agar langsung terlihat. */
     .kepala-sisi { background:none; border:0; padding:0; } .kepala-sisi > strong, .kepala-sisi > span { display:none; }
-    .kepala-sisi .tombol { margin-top:0; }
+    .kepala-sisi .tombol { margin-top:0; } .kepala-sisi .tombol.masuk-dosen { margin-top:12px; }
     .pilih-sisi { margin:10px 0; } .pilih-sisi button { padding:9px 6px; }
     #beranda-umum .sampul { padding:14px; } #beranda-umum .sampul h1 { font-size:21px; margin:4px 0 6px; } #beranda-umum .angka { margin:8px 0 0; }
   }
@@ -694,7 +696,7 @@
         onclick: kembali || function () { mulaiFormPublik(); } });
     }
     function tombolMhs(id) {
-      return el('button', { type: 'button', 'class': 'tombol masuk-mhs', id: id, teks: kembali ? 'Kembali' : 'Masuk sebagai mahasiswa',
+      return el('button', { type: 'button', 'class': 'tombol masuk-mhs' + (kembali ? '' : ' masuk-akun'), id: id, teks: kembali ? 'Kembali' : 'Masuk sebagai mahasiswa',
         onclick: kembali || function () { halamanMasuk(); } });
     }
     function lajur(judul, ket, daftar) {
@@ -709,8 +711,9 @@
         el('span', { 'class': 'redup', teks: 'Dampingi mahasiswa sesuai waktu dan keahlian Anda.' }),
         tombolMulai(),
         kembali ? null : el('p', { 'class': 'redup', teks: '1 sampai 4 menit, bisa dari ponsel, tanpa kata sandi. Email Anda ditanyakan di akhir.' }),
-        kembali ? null : el('button', { type: 'button', 'class': 'tautan', id: 'masuk-dosen', teks: 'Sudah pernah mengisi? Masuk dengan kode email',
-          onclick: function () { halamanMasuk(); } })]),
+        kembali ? null : el('button', { type: 'button', 'class': 'tombol masuk-akun masuk-dosen', id: 'masuk-dosen', teks: 'Masuk sebagai dosen',
+          onclick: function () { halamanMasuk(); } }),
+        kembali ? null : el('p', { 'class': 'redup', teks: 'Sudah pernah mengisi? Masuk dengan kode email.' })]),
       el('h2', { teks: 'Dua jalur penjaringan' }),
       el('span', { 'class': 'akar', id: 'akar-dosen', teks: 'Dosen FK' }),
       el('div', { 'class': 'cabang' }, [
@@ -842,7 +845,7 @@
       el('p', { 'class': 'redup', teks: 'Tulis email Anda. Kami kirim kode 6 angka. Tidak perlu kata sandi.' }),
       el('p', { 'class': 'redup', teks: 'Mahasiswa memakai email @student.unsri.ac.id.' }),
       k.blok,
-      el('div', { 'class': 'baris' }, [tombolUtama('Kirim kode', kirimKode)]),
+      el('div', { 'class': 'baris' }, [lanjutan ? null : tombol('Kembali', function () { halamanPembuka(); }, 'garis'), tombolUtama('Kirim kode', kirimKode)]),
       el('p', { 'class': 'redup' }, ['Sebelum masuk, Anda dapat membaca ', el('button', { type: 'button', 'class': 'tautan dalam', teks: 'cara data Anda dipakai', onclick: bukaPrivasi }), '.']),
       lanjutan ? null : el('button', { type: 'button', 'class': 'tautan', teks: 'Lihat penjelasan peran, PKM, dan Ormawa', onclick: function () { halamanPembuka(); } })
     ]);
@@ -978,6 +981,15 @@
     segarNavigasi();
   }
 
+  function blokPersetujuan() {
+    return el('div', { id: 'persetujuan-data' }, [
+      el('h2', { teks: 'Persetujuan data' }),
+      el('p', { 'class': 'redup', teks: 'Data dipakai Fakultas Kedokteran untuk pemetaan pembina dan pendamping, penerbitan SK/ST, serta rekap kinerja (UU 27/2022). ' +
+        (awal.publik ? 'Nomor WhatsApp dipakai Admin untuk membantu verifikasi, dan dihapus bila persetujuan dicabut.' : 'Nomor WhatsApp bersifat opsional dan dihapus bila persetujuan dicabut.') }),
+      centang('Saya menyetujui penggunaan data tersebut.', 'persetujuan')
+    ]);
+  }
+
   var HALAMAN = {
     waktu: function () {
       var tombolLanjut = function () {
@@ -985,7 +997,11 @@
       };
       return {
         isi: [
-          el('h1', { teks: 'Berapa jam per bulan Anda bisa mendampingi mahasiswa?' }),
+          awal.profil ? null : el('div', { 'class': 'kartu', id: 'pengantar' }, [
+            el('p', {}, [el('strong', { teks: 'Yth. Bapak/Ibu Dosen Fakultas Kedokteran Universitas Sriwijaya,' })]),
+            el('p', { teks: 'Mahasiswa kita memerlukan pendamping untuk kegiatan keorganisasian, lomba atau olimpiade keilmuan, ajang prestasi dari Kemendiktisaintek, dan rekomendasi beasiswa.' }),
+            el('p', { teks: 'Silakan isi form singkat ini sesuai minat dan keahlian Bapak/Ibu. Terima kasih.' })]),
+          el('h1', { teks: 'Berapa jam per bulan yang dapat Anda luangkan untuk mendampingi mahasiswa?' }),
           el('div', { 'class': 'kartu', id: 'maksud' }, [
             el('p', {}, ['Hitung waktu yang realistis ', el('strong', { teks: 'di luar' }), ' jadwal mengajar, praktik klinik, penelitian, pengabdian, dan tugas tambahan.']),
             el('ul', { 'class': 'rapat' }, [
@@ -997,15 +1013,13 @@
           pilihSatu(WAKTU, 'waktu', tombolLanjut),
           el('button', { type: 'button', 'class': 'tautan', id: 'lihat-ormawa', teks: 'Lihat penjelasan peran, PKM, dan Ormawa',
             onclick: function () { halamanPembuka(gambar, 'dosen'); } }),
-          el('h2', { teks: 'Persetujuan data' }),
-          el('p', { 'class': 'redup', teks: 'Data dipakai Fakultas Kedokteran untuk pemetaan pembina dan pendamping, penerbitan SK/ST, serta rekap kinerja (UU 27/2022). ' +
-            (awal.publik ? 'Nomor WhatsApp dipakai Admin untuk membantu verifikasi, dan dihapus bila persetujuan dicabut.' : 'Nomor WhatsApp bersifat opsional dan dihapus bila persetujuan dicabut.') }),
-          centang('Saya menyetujui penggunaan data tersebut.', 'persetujuan'),
+          /* Pengunjung yang belum masuk menyetujui di halaman terakhir (bersama email); yang sudah masuk menyetujui di sini. */
+          awal.publik ? null : blokPersetujuan(),
           awal.publik ? null : barisAkun()
         ],
         periksa: function () {
           if (!f.waktu) return 'Pilih waktu per bulan untuk mendampingi.';
-          if (!f.persetujuan) return 'Centang persetujuan penggunaan data untuk melanjutkan.';
+          if (!awal.publik && !f.persetujuan) return 'Centang persetujuan penggunaan data untuk melanjutkan.';
         }
       };
     },
@@ -1161,11 +1175,13 @@
           el('div', { 'class': 'kartu' }, [
             el('p', { teks: 'Email dipakai untuk masuk dan membuktikan bahwa isian ini milik Anda. Setelah menekan Kirim, isian Anda tersimpan, lalu Anda dapat meminta kode 6 angka ke email ini.' }),
             el('p', { 'class': 'redup', teks: 'Belum sempat membuka email? Tidak apa-apa. Isian tetap tersimpan, tetapi baru dipakai untuk pencocokan dan penunjukan setelah Anda memasukkan kode. Admin dapat membantu lewat WhatsApp.' })]),
-          isian('Alamat email', 'email', { type: 'email', maxlength: '100', autocomplete: 'email', inputmode: 'email' })
+          isian('Alamat email', 'email', { type: 'email', maxlength: '100', autocomplete: 'email', inputmode: 'email' }),
+          blokPersetujuan()
         ],
         periksa: function () {
           f.email = f.email.trim().toLowerCase();
           if (!/^\S+@\S+\.\S+$/.test(f.email)) return 'Tulis alamat email yang benar.';
+          if (!f.persetujuan) return 'Centang persetujuan penggunaan data untuk mengirim.';
         }
       };
     },
